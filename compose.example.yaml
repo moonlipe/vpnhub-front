@@ -1,0 +1,15 @@
+services:
+  vpnhub-front:
+    image: ghcr.io/moonlipe/vpnhub-front:latest
+    container_name: vpnhub-front
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      VPNHUB_API_URL: http://vpnhub-api:8080
+      BFF_PORT: "3000"
+      BFF_COOKIE_SECURE: "true"
+    depends_on:
+      - vpnhub-api

@@ -1,0 +1,3703 @@
+components:
+  schemas:
+    APIKey:
+      additionalProperties: false
+      properties:
+        created_at:
+          format: date-time
+          type: string
+        expires_at:
+          format: date-time
+          type: string
+        id:
+          format: int64
+          type: integer
+        key_id:
+          type: string
+        last_used_at:
+          format: date-time
+          type: string
+        name:
+          type: string
+        revoked_at:
+          format: date-time
+          type: string
+        secret_hint:
+          type: string
+        user_id:
+          format: int64
+          type: integer
+      required:
+        - id
+        - user_id
+        - name
+        - key_id
+        - secret_hint
+        - created_at
+      type: object
+    AccessStruct:
+      additionalProperties: false
+      properties:
+        admin:
+          type: boolean
+        edit:
+          type: boolean
+        power:
+          type: boolean
+        reveal:
+          type: boolean
+        settings:
+          type: boolean
+      required:
+        - admin
+        - settings
+        - power
+        - edit
+        - reveal
+      type: object
+    AccountKeysOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/AccountKeysOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        keys:
+          items:
+            $ref: "#/components/schemas/APIKey"
+          type:
+            - array
+            - "null"
+      required:
+        - keys
+      type: object
+    AccountLoginInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/AccountLoginInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        login:
+          minLength: 1
+          type: string
+        password:
+          minLength: 1
+          type: string
+      required:
+        - login
+        - password
+      type: object
+    AccountLoginOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/AccountLoginOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        bootstrap_warning:
+          type: boolean
+        expires_at:
+          format: date-time
+          type: string
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+      required:
+        - token
+        - expires_at
+        - user
+        - bootstrap_warning
+      type: object
+    AccountMeOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/AccountMeOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        bootstrap_warning:
+          type: boolean
+        user:
+          $ref: "#/components/schemas/User"
+      required:
+        - user
+        - bootstrap_warning
+      type: object
+    AccountPasswordInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/AccountPasswordInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        current_password:
+          minLength: 1
+          type: string
+        new_password:
+          maxLength: 128
+          minLength: 8
+          type: string
+      required:
+        - current_password
+        - new_password
+      type: object
+    AccountUpdateMeInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/AccountUpdateMeInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        display_name:
+          maxLength: 80
+          type: string
+        email:
+          maxLength: 254
+          type: string
+      type: object
+    BatchImportInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/BatchImportInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        format:
+          type: string
+        tunnels:
+          items:
+            $ref: "#/components/schemas/BatchImportItem"
+          minItems: 1
+          type:
+            - array
+            - "null"
+        version:
+          format: int64
+          type: integer
+      required:
+        - format
+        - version
+        - tunnels
+      type: object
+    BatchImportItem:
+      additionalProperties: false
+      properties:
+        secrets:
+          $ref: "#/components/schemas/SecretsInput"
+      type: object
+    BatchImportOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/BatchImportOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        results:
+          items:
+            $ref: "#/components/schemas/BatchImportResult"
+          type:
+            - array
+            - "null"
+      required:
+        - results
+      type: object
+    BatchImportResult:
+      additionalProperties: false
+      properties:
+        container_name:
+          type: string
+        detail:
+          type: string
+        id:
+          format: int64
+          type: integer
+        status:
+          type: string
+      required:
+        - container_name
+        - status
+      type: object
+    CreateKeyInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/CreateKeyInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        expires_at:
+          format: date-time
+          type: string
+        name:
+          maxLength: 64
+          minLength: 1
+          type: string
+      required:
+        - name
+      type: object
+    CreateKeyOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/CreateKeyOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        api_key:
+          type: string
+        api_secret:
+          type: string
+        key:
+          $ref: "#/components/schemas/APIKey"
+      required:
+        - key
+        - api_key
+        - api_secret
+      type: object
+    CreateTunnelOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/CreateTunnelOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        id:
+          format: int64
+          type: integer
+      required:
+        - id
+      type: object
+    DashboardOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/DashboardOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        period:
+          type: string
+        series:
+          items:
+            $ref: "#/components/schemas/TrafficPoint"
+          type:
+            - array
+            - "null"
+        stats:
+          $ref: "#/components/schemas/EventStats"
+        summary:
+          $ref: "#/components/schemas/TrafficSummary"
+      required:
+        - period
+        - series
+        - summary
+        - stats
+      type: object
+    DefaultsOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/DefaultsOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        bind_ip:
+          type: string
+        image:
+          type: string
+      required:
+        - image
+        - bind_ip
+      type: object
+    ErrorDetail:
+      additionalProperties: false
+      properties:
+        location:
+          description: Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id'
+          type: string
+        message:
+          description: Error message text
+          type: string
+        value:
+          description: The value at the given location
+      type: object
+    ErrorModel:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/ErrorModel.json
+          format: uri
+          readOnly: true
+          type: string
+        detail:
+          description: A human-readable explanation specific to this occurrence of the problem.
+          examples:
+            - Property foo is required but is missing.
+          type: string
+        errors:
+          description: Optional list of individual error details
+          items:
+            $ref: "#/components/schemas/ErrorDetail"
+          type:
+            - array
+            - "null"
+        instance:
+          description: A URI reference that identifies the specific occurrence of the problem.
+          examples:
+            - https://example.com/error-log/abc123
+          format: uri
+          type: string
+        status:
+          description: HTTP status code
+          examples:
+            - 400
+          format: int64
+          type: integer
+        title:
+          description: A short, human-readable summary of the problem type. This value should not change between occurrences of the error.
+          examples:
+            - Bad Request
+          type: string
+        type:
+          default: about:blank
+          description: A URI reference to human-readable documentation for the error.
+          examples:
+            - https://example.com/errors/example
+          format: uri
+          type: string
+      type: object
+    Event:
+      additionalProperties: false
+      properties:
+        action:
+          type: string
+        actor:
+          type: string
+        actor_key_id:
+          format: int64
+          type: integer
+        actor_user_id:
+          format: int64
+          type: integer
+        detail:
+          type: string
+        id:
+          format: int64
+          type: integer
+        ip:
+          type: string
+        kind:
+          type: string
+        message:
+          type: string
+        severity:
+          type: string
+        source:
+          type: string
+        ts:
+          format: date-time
+          type: string
+        vpn_id:
+          format: int64
+          type: integer
+        vpn_type:
+          type: string
+      required:
+        - id
+        - ts
+        - severity
+        - kind
+        - action
+        - vpn_type
+        - source
+        - actor
+        - message
+        - detail
+        - ip
+      type: object
+    EventStats:
+      additionalProperties: false
+      properties:
+        access_today:
+          format: int64
+          type: integer
+        critical_24h:
+          format: int64
+          type: integer
+        starts_today:
+          format: int64
+          type: integer
+        today:
+          format: int64
+          type: integer
+        warning_24h:
+          format: int64
+          type: integer
+      required:
+        - today
+        - critical_24h
+        - warning_24h
+        - starts_today
+        - access_today
+      type: object
+    EventsOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/EventsOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        counts:
+          additionalProperties:
+            format: int64
+            type: integer
+          type: object
+        events:
+          items:
+            $ref: "#/components/schemas/Event"
+          type:
+            - array
+            - "null"
+      required:
+        - events
+        - counts
+      type: object
+    ExportedNeeds:
+      additionalProperties: false
+      properties:
+        password:
+          type: boolean
+        private_key:
+          type: boolean
+        psk_peers:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+      required:
+        - password
+        - private_key
+      type: object
+    ExportedTunnel:
+      additionalProperties: false
+      properties:
+        container_name:
+          type: string
+        display_name:
+          type: string
+        latency_target:
+          type: string
+        needs:
+          $ref: "#/components/schemas/ExportedNeeds"
+        spec:
+          $ref: "#/components/schemas/Spec"
+      required:
+        - container_name
+        - display_name
+        - spec
+        - needs
+      type: object
+    Forti:
+      additionalProperties: false
+      properties:
+        auth:
+          type: string
+        extra_args:
+          type: string
+        gateway:
+          type: string
+        realm:
+          type: string
+        set_dns:
+          type: boolean
+        trusted_cert:
+          type: string
+        username:
+          type: string
+      required:
+        - gateway
+        - username
+        - auth
+        - trusted_cert
+        - realm
+        - set_dns
+        - extra_args
+      type: object
+    Forward:
+      additionalProperties: false
+      properties:
+        host_port:
+          format: int64
+          type: integer
+        no_publish:
+          type: boolean
+        remote_host:
+          type: string
+        remote_port:
+          format: int64
+          type: integer
+      required:
+        - host_port
+        - remote_host
+        - remote_port
+      type: object
+    HealthOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/HealthOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        db:
+          type: string
+        podman:
+          type: string
+      required:
+        - db
+        - podman
+      type: object
+    InviteUserInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/InviteUserInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        display_name:
+          maxLength: 80
+          type: string
+        email:
+          format: email
+          maxLength: 254
+          type: string
+        is_admin:
+          type: boolean
+        profile_ids:
+          items:
+            format: int64
+            type: integer
+          type:
+            - array
+            - "null"
+        username:
+          maxLength: 40
+          type: string
+      required:
+        - email
+        - is_admin
+      type: object
+    ListInvitationsOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/ListInvitationsOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        invitations:
+          items:
+            $ref: "#/components/schemas/PendingRegistration"
+          type:
+            - array
+            - "null"
+      required:
+        - invitations
+      type: object
+    ListProfilesOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/ListProfilesOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        profiles:
+          items:
+            $ref: "#/components/schemas/Profile"
+          type:
+            - array
+            - "null"
+      required:
+        - profiles
+      type: object
+    ListUsersOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/ListUsersOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        bootstrap_warning:
+          type: boolean
+        users:
+          items:
+            $ref: "#/components/schemas/UserWithProfiles"
+          type:
+            - array
+            - "null"
+      required:
+        - users
+        - bootstrap_warning
+      type: object
+    ListVPNsOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/ListVPNsOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        podman_err:
+          type: string
+        podman_ok:
+          type: boolean
+        synced_at:
+          format: date-time
+          type: string
+        vpns:
+          items:
+            $ref: "#/components/schemas/VpnView"
+          type:
+            - array
+            - "null"
+      required:
+        - vpns
+        - podman_ok
+        - synced_at
+      type: object
+    LogSourcesOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/LogSourcesOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        sources:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+      required:
+        - sources
+      type: object
+    MFA:
+      additionalProperties: false
+      properties:
+        at:
+          format: date-time
+          type: string
+        kind:
+          type: string
+        message:
+          type: string
+        number:
+          type: string
+      required:
+        - kind
+        - message
+        - at
+      type: object
+    MessageOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/MessageOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        message:
+          type: string
+      required:
+        - message
+      type: object
+    MfaItem:
+      additionalProperties: false
+      properties:
+        at:
+          format: date-time
+          type: string
+        display_name:
+          type: string
+        kind:
+          type: string
+        message:
+          type: string
+        number:
+          type: string
+        vpn_id:
+          format: int64
+          type: integer
+      required:
+        - vpn_id
+        - display_name
+        - kind
+        - message
+        - at
+      type: object
+    MfaOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/MfaOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        mfa:
+          items:
+            $ref: "#/components/schemas/MfaItem"
+          type:
+            - array
+            - "null"
+      required:
+        - mfa
+      type: object
+    OnboardingConfigOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/OnboardingConfigOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        bootstrap_warning:
+          type: boolean
+        org_name:
+          type: string
+        org_subtitle:
+          type: string
+        self_signup_enabled:
+          type: boolean
+      required:
+        - self_signup_enabled
+        - org_name
+        - org_subtitle
+        - bootstrap_warning
+      type: object
+    PendingRegistration:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/PendingRegistration.json
+          format: uri
+          readOnly: true
+          type: string
+        consumed_at:
+          format: date-time
+          type: string
+        created_at:
+          format: date-time
+          type: string
+        display_name:
+          type: string
+        email:
+          type: string
+        expires_at:
+          format: date-time
+          type: string
+        id:
+          format: int64
+          type: integer
+        invited_by_user_id:
+          format: int64
+          type: integer
+        is_admin:
+          type: boolean
+        kind:
+          type: string
+        profile_ids:
+          items:
+            format: int64
+            type: integer
+          type:
+            - array
+            - "null"
+        target_user_id:
+          format: int64
+          type: integer
+        username:
+          type: string
+      required:
+        - id
+        - kind
+        - email
+        - username
+        - display_name
+        - is_admin
+        - profile_ids
+        - created_at
+        - expires_at
+      type: object
+    Perms:
+      additionalProperties: false
+      properties:
+        edit:
+          type: boolean
+        power:
+          type: boolean
+        reveal:
+          type: boolean
+        settings:
+          type: boolean
+      required:
+        - power
+        - edit
+        - reveal
+        - settings
+      type: object
+    PortView:
+      additionalProperties: false
+      properties:
+        container_port:
+          format: int64
+          type: integer
+        host_ip:
+          type: string
+        host_port:
+          format: int64
+          type: integer
+        protocol:
+          type: string
+      required:
+        - host_port
+        - container_port
+        - protocol
+      type: object
+    Profile:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/Profile.json
+          format: uri
+          readOnly: true
+          type: string
+        all_vpns:
+          type: boolean
+        description:
+          type: string
+        id:
+          format: int64
+          type: integer
+        member_ids:
+          items:
+            format: int64
+            type: integer
+          type:
+            - array
+            - "null"
+        name:
+          type: string
+        perms:
+          $ref: "#/components/schemas/Perms"
+        updated_at:
+          format: date-time
+          type: string
+        vpn_ids:
+          items:
+            format: int64
+            type: integer
+          type:
+            - array
+            - "null"
+      required:
+        - id
+        - name
+        - description
+        - perms
+        - all_vpns
+        - vpn_ids
+        - member_ids
+        - updated_at
+      type: object
+    ProfilePayload:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/ProfilePayload.json
+          format: uri
+          readOnly: true
+          type: string
+        all_vpns:
+          type: boolean
+        description:
+          maxLength: 200
+          type: string
+        member_ids:
+          items:
+            format: int64
+            type: integer
+          type:
+            - array
+            - "null"
+        name:
+          maxLength: 60
+          minLength: 1
+          type: string
+        perms:
+          $ref: "#/components/schemas/Perms"
+        vpn_ids:
+          items:
+            format: int64
+            type: integer
+          type:
+            - array
+            - "null"
+      required:
+        - name
+        - perms
+        - all_vpns
+        - vpn_ids
+        - member_ids
+      type: object
+    ResendInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/ResendInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        email:
+          format: email
+          type: string
+        kind:
+          enum:
+            - signup
+            - invite
+            - email_change
+          type: string
+      required:
+        - email
+      type: object
+    RevokeAllOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/RevokeAllOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        revoked:
+          format: int64
+          type: integer
+      required:
+        - revoked
+      type: object
+    RevokeKeysOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/RevokeKeysOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        revoked_keys:
+          format: int64
+          type: integer
+      required:
+        - revoked_keys
+      type: object
+    SNX:
+      additionalProperties: false
+      properties:
+        auth_type:
+          type: string
+        extra:
+          type: string
+        healthcheck_ip:
+          type: string
+        login_type:
+          type: string
+        routes:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        server_name:
+          type: string
+        username:
+          type: string
+      required:
+        - server_name
+        - login_type
+        - username
+        - routes
+        - healthcheck_ip
+        - extra
+      type: object
+    SecretsInput:
+      additionalProperties: false
+      properties:
+        generate_key:
+          type: boolean
+        password:
+          type: string
+        password_base64:
+          type: boolean
+        private_key:
+          type: string
+        psk:
+          additionalProperties:
+            type: string
+          type: object
+      type: object
+    Settings:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/Settings.json
+          format: uri
+          readOnly: true
+          type: string
+        account_session_sliding:
+          type: boolean
+        account_session_ttl_hours:
+          format: int64
+          type: integer
+        allowed_email_domains:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        auto_restart:
+          type: boolean
+        auto_restart_min:
+          format: int64
+          type: integer
+        handshake_max_s:
+          format: int64
+          type: integer
+        notify_warnings:
+          type: boolean
+        org_name:
+          type: string
+        org_subtitle:
+          type: string
+        sla_latency_ms:
+          format: int64
+          type: integer
+        sla_loss_pct:
+          format: double
+          type: number
+        webhook_url:
+          type: string
+      required:
+        - org_name
+        - org_subtitle
+        - sla_latency_ms
+        - sla_loss_pct
+        - handshake_max_s
+        - webhook_url
+        - notify_warnings
+        - auto_restart
+        - auto_restart_min
+        - allowed_email_domains
+        - account_session_ttl_hours
+        - account_session_sliding
+      type: object
+    SignupInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/SignupInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        display_name:
+          maxLength: 80
+          type: string
+        email:
+          format: email
+          maxLength: 254
+          type: string
+        password:
+          maxLength: 128
+          minLength: 8
+          type: string
+        username:
+          maxLength: 40
+          minLength: 3
+          type: string
+      required:
+        - username
+        - email
+        - password
+      type: object
+    SmtpTestInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/SmtpTestInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        to:
+          format: email
+          type: string
+      required:
+        - to
+      type: object
+    Spec:
+      additionalProperties: false
+      properties:
+        debug:
+          type: boolean
+        dns_servers:
+          type: string
+        forti:
+          $ref: "#/components/schemas/Forti"
+        forwards:
+          items:
+            $ref: "#/components/schemas/Forward"
+          type:
+            - array
+            - "null"
+        snx:
+          $ref: "#/components/schemas/SNX"
+        state_volume:
+          type: string
+        type:
+          type: string
+        wireguard:
+          $ref: "#/components/schemas/WireGuard"
+      required:
+        - type
+        - forwards
+        - dns_servers
+        - debug
+      type: object
+    TrafficPoint:
+      additionalProperties: false
+      properties:
+        rx_bps:
+          format: double
+          type: number
+        t:
+          format: date-time
+          type: string
+        tx_bps:
+          format: double
+          type: number
+      required:
+        - t
+        - rx_bps
+        - tx_bps
+      type: object
+    TrafficSummary:
+      additionalProperties: false
+      properties:
+        availability:
+          format: double
+          type:
+            - number
+            - "null"
+        latency_avg_ms:
+          format: double
+          type:
+            - number
+            - "null"
+        peak_at:
+          format: date-time
+          type: string
+        peak_bps:
+          format: double
+          type: number
+      required:
+        - peak_bps
+        - availability
+        - latency_avg_ms
+      type: object
+    TunnelBundle:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/TunnelBundle.json
+          format: uri
+          readOnly: true
+          type: string
+        format:
+          type: string
+        tunnels:
+          items:
+            $ref: "#/components/schemas/ExportedTunnel"
+          type:
+            - array
+            - "null"
+        version:
+          format: int64
+          type: integer
+      required:
+        - format
+        - version
+        - tunnels
+      type: object
+    TunnelConfigView:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/TunnelConfigView.json
+          format: uri
+          readOnly: true
+          type: string
+        bind_ip:
+          type: string
+        container_name:
+          type: string
+        display_name:
+          type: string
+        has_password:
+          type: boolean
+        has_private_key:
+          type: boolean
+        id:
+          format: int64
+          type: integer
+        image:
+          type: string
+        latency_target:
+          type: string
+        spec:
+          $ref: "#/components/schemas/Spec"
+      required:
+        - id
+        - container_name
+        - display_name
+        - latency_target
+        - spec
+        - has_password
+        - has_private_key
+        - image
+        - bind_ip
+      type: object
+    TunnelPayload:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/TunnelPayload.json
+          format: uri
+          readOnly: true
+          type: string
+        container_name:
+          type: string
+        display_name:
+          type: string
+        latency_target:
+          type: string
+        secrets:
+          $ref: "#/components/schemas/SecretsInput"
+        spec:
+          $ref: "#/components/schemas/Spec"
+      required:
+        - display_name
+        - spec
+      type: object
+    UpdateUserInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/UpdateUserInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        disabled:
+          type: boolean
+        display_name:
+          maxLength: 80
+          type: string
+        is_admin:
+          type: boolean
+        profile_ids:
+          items:
+            format: int64
+            type: integer
+          type: array
+      type: object
+    UpdateVPNInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/UpdateVPNInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        display_name:
+          type: string
+        latency_target:
+          type: string
+      type: object
+    User:
+      additionalProperties: false
+      properties:
+        created_at:
+          format: date-time
+          type: string
+        disabled:
+          type: boolean
+        display_name:
+          type: string
+        email:
+          type: string
+        email_verified_at:
+          format: date-time
+          type: string
+        id:
+          format: int64
+          type: integer
+        is_admin:
+          type: boolean
+        is_bootstrap:
+          type: boolean
+        must_change_password:
+          type: boolean
+        username:
+          type: string
+      required:
+        - id
+        - username
+        - display_name
+        - email
+        - is_admin
+        - is_bootstrap
+        - disabled
+        - must_change_password
+        - created_at
+      type: object
+    UserWithProfiles:
+      additionalProperties: false
+      properties:
+        created_at:
+          format: date-time
+          type: string
+        disabled:
+          type: boolean
+        display_name:
+          type: string
+        email:
+          type: string
+        email_verified_at:
+          format: date-time
+          type: string
+        id:
+          format: int64
+          type: integer
+        is_admin:
+          type: boolean
+        is_bootstrap:
+          type: boolean
+        must_change_password:
+          type: boolean
+        profile_ids:
+          items:
+            format: int64
+            type: integer
+          type:
+            - array
+            - "null"
+        username:
+          type: string
+      required:
+        - profile_ids
+        - id
+        - username
+        - display_name
+        - email
+        - is_admin
+        - is_bootstrap
+        - disabled
+        - must_change_password
+        - created_at
+      type: object
+    VerifyInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/VerifyInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        display_name:
+          maxLength: 80
+          type: string
+        password:
+          maxLength: 128
+          type: string
+        token:
+          minLength: 8
+          type: string
+        username:
+          maxLength: 40
+          type: string
+      required:
+        - token
+      type: object
+    VerifyOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/VerifyOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        kind:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+      required:
+        - kind
+        - user
+      type: object
+    VpnSecretsOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/VpnSecretsOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        endpoints:
+          additionalProperties:
+            type: string
+          type: object
+        gateway:
+          type: string
+        wg_public_keys:
+          additionalProperties:
+            type: string
+          type: object
+      type: object
+    VpnView:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/VpnView.json
+          format: uri
+          readOnly: true
+          type: string
+        bucket:
+          type: string
+        container_name:
+          type: string
+        container_state:
+          type: string
+        display_name:
+          type: string
+        exit_code:
+          format: int64
+          type: integer
+        handshake:
+          format: date-time
+          type: string
+        has_endpoint:
+          type: boolean
+        has_public_key:
+          type: boolean
+        id:
+          format: int64
+          type: integer
+        image:
+          type: string
+        interfaces:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        keepalive:
+          format: int64
+          type: integer
+        latency_ms:
+          format: double
+          type:
+            - number
+            - "null"
+        latency_target:
+          type: string
+        loss_pct:
+          format: double
+          type:
+            - number
+            - "null"
+        managed:
+          type: boolean
+        mfa:
+          $ref: "#/components/schemas/MFA"
+        mtu:
+          format: int64
+          type: integer
+        peers:
+          format: int64
+          type: integer
+        perms:
+          $ref: "#/components/schemas/Perms"
+        ports:
+          items:
+            $ref: "#/components/schemas/PortView"
+          type:
+            - array
+            - "null"
+        probe_error:
+          type: string
+        probe_target:
+          type: string
+        probed_at:
+          format: date-time
+          type: string
+        reason:
+          type: string
+        routes:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        rx_bps:
+          format: double
+          type: number
+        since:
+          format: date-time
+          type: string
+        started_at:
+          format: date-time
+          type: string
+        status:
+          type: string
+        tunnel_addrs:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        tx_bps:
+          format: double
+          type: number
+        type:
+          type: string
+      required:
+        - id
+        - display_name
+        - container_name
+        - type
+        - perms
+        - managed
+        - ports
+        - status
+        - bucket
+        - reason
+        - since
+        - container_state
+        - rx_bps
+        - tx_bps
+        - latency_ms
+        - loss_pct
+        - latency_target
+        - probe_target
+        - interfaces
+        - tunnel_addrs
+        - routes
+        - mtu
+        - peers
+        - keepalive
+        - has_endpoint
+        - has_public_key
+      type: object
+    WGPeer:
+      additionalProperties: false
+      properties:
+        allowed_ips:
+          type: string
+        endpoint:
+          type: string
+        has_psk:
+          type: boolean
+        keepalive:
+          format: int64
+          type: integer
+        public_key:
+          type: string
+      required:
+        - public_key
+        - endpoint
+        - allowed_ips
+        - keepalive
+        - has_psk
+      type: object
+    WebhookTestInputBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/WebhookTestInputBody.json
+          format: uri
+          readOnly: true
+          type: string
+        url:
+          type: string
+      required:
+        - url
+      type: object
+    WhoamiOutBody:
+      additionalProperties: false
+      properties:
+        $schema:
+          description: A URL to the JSON Schema for this object.
+          examples:
+            - https://example.com/schemas/WhoamiOutBody.json
+          format: uri
+          readOnly: true
+          type: string
+        access:
+          $ref: "#/components/schemas/AccessStruct"
+        bootstrap_warning:
+          type: boolean
+        key: {}
+        org: {}
+        profiles:
+          items:
+            type: string
+          type:
+            - array
+            - "null"
+        user:
+          $ref: "#/components/schemas/User"
+      required:
+        - user
+        - key
+        - access
+        - profiles
+        - org
+        - bootstrap_warning
+      type: object
+    WireGuard:
+      additionalProperties: false
+      properties:
+        address:
+          type: string
+        dns:
+          type: string
+        listen_port:
+          format: int64
+          type: integer
+        mtu:
+          format: int64
+          type: integer
+        peers:
+          items:
+            $ref: "#/components/schemas/WGPeer"
+          type:
+            - array
+            - "null"
+        public_key:
+          type: string
+      required:
+        - address
+        - dns
+        - mtu
+        - listen_port
+        - public_key
+        - peers
+      type: object
+  securitySchemes:
+    AccountBearer:
+      description: Zone 1 Account Session token issued by POST /api/v1/account/login (user + password). Valid only on /api/v1/account/*.
+      scheme: bearer
+      type: http
+    ApiKeyAuth:
+      description: Zone 2 Operational API Key identifier (vhk_...). Must be paired with X-API-Secret.
+      in: header
+      name: X-API-Key
+      type: apiKey
+    ApiSecretAuth:
+      description: Zone 2 Operational API Secret (vhs_...). Must be paired with X-API-Key.
+      in: header
+      name: X-API-Secret
+      type: apiKey
+info:
+  description: Standalone API-first REST backend for managing local Podman VPN tunnels.
+  title: VPN Hub API
+  version: 1.0.0
+openapi: 3.1.0
+paths:
+  /api/v1/account/keys:
+    get:
+      operationId: get-account-keys
+      parameters:
+        - description: Bearer <account_session>
+          in: header
+          name: Authorization
+          schema:
+            description: Bearer <account_session>
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountKeysOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - AccountBearer: []
+      summary: List API keys belonging to the authenticated user
+      tags:
+        - Account
+    post:
+      operationId: post-account-keys
+      parameters:
+        - description: Bearer <account_session>
+          in: header
+          name: Authorization
+          schema:
+            description: Bearer <account_session>
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateKeyInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateKeyOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - AccountBearer: []
+      summary: Create an operational API key (max 3 active per user; secret shown once)
+      tags:
+        - Account
+  /api/v1/account/keys/{id}:
+    delete:
+      operationId: delete-account-key
+      parameters:
+        - description: Bearer <account_session>
+          in: header
+          name: Authorization
+          schema:
+            description: Bearer <account_session>
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - AccountBearer: []
+      summary: Revoke an operational API key
+      tags:
+        - Account
+  /api/v1/account/login:
+    post:
+      operationId: post-account-login
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountLoginInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountLoginOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Authenticate with username/email and password to open a Zone 1 account session
+      tags:
+        - Account
+  /api/v1/account/logout:
+    post:
+      operationId: post-account-logout
+      parameters:
+        - description: Bearer <account_session>
+          in: header
+          name: Authorization
+          schema:
+            description: Bearer <account_session>
+            type: string
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - AccountBearer: []
+      summary: Revoke current Zone 1 account session
+      tags:
+        - Account
+  /api/v1/account/me:
+    get:
+      operationId: get-account-me
+      parameters:
+        - description: Bearer <account_session>
+          in: header
+          name: Authorization
+          schema:
+            description: Bearer <account_session>
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AccountMeOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - AccountBearer: []
+      summary: Get current Zone 1 account details
+      tags:
+        - Account
+    patch:
+      operationId: patch-account-me
+      parameters:
+        - description: Bearer <account_session>
+          in: header
+          name: Authorization
+          schema:
+            description: Bearer <account_session>
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountUpdateMeInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - AccountBearer: []
+      summary: Update display name or initiate SMTP-verified email change
+      tags:
+        - Account
+  /api/v1/account/password:
+    post:
+      operationId: post-account-password
+      parameters:
+        - description: Bearer <account_session>
+          in: header
+          name: Authorization
+          schema:
+            description: Bearer <account_session>
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AccountPasswordInputBody"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - AccountBearer: []
+      summary: Change account password and invalidate other account sessions
+      tags:
+        - Account
+  /api/v1/dashboard:
+    get:
+      operationId: get-dashboard
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - explode: false
+          in: query
+          name: period
+          schema:
+            default: 24h
+            enum:
+              - 1h
+              - 24h
+              - 7d
+            type: string
+        - explode: false
+          in: query
+          name: vpn_id
+          schema:
+            default: 0
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Get aggregated traffic, availability, and latency dashboard metrics
+      tags:
+        - Dashboard & Events
+  /api/v1/events:
+    get:
+      operationId: get-events
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - explode: false
+          in: query
+          name: severity
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: engine
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: vpn_id
+          schema:
+            default: 0
+            format: int64
+            type: integer
+        - explode: false
+          in: query
+          name: q
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: period
+          schema:
+            type: string
+        - explode: false
+          in: query
+          name: before
+          schema:
+            default: 0
+            format: int64
+            type: integer
+        - explode: false
+          in: query
+          name: limit
+          schema:
+            default: 200
+            format: int64
+            maximum: 1000
+            minimum: 1
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EventsOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Query system, Podman, and audit events within operator scope
+      tags:
+        - Dashboard & Events
+  /api/v1/inventory/sync:
+    post:
+      operationId: post-inventory-sync
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Trigger immediate Podman container inventory sync (requires perm_settings)
+      tags:
+        - VPNs
+  /api/v1/mfa:
+    get:
+      operationId: get-mfa
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MfaOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: List pending Forti SAML MFA prompts visible to the operator
+      tags:
+        - Tunnels
+  /api/v1/onboarding/config:
+    get:
+      operationId: get-onboarding-config
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OnboardingConfigOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Get public onboarding and organization status
+      tags:
+        - Onboarding
+  /api/v1/onboarding/resend:
+    post:
+      operationId: post-onboarding-resend
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ResendInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Resend verification email for a pending registration
+      tags:
+        - Onboarding
+  /api/v1/onboarding/signup:
+    post:
+      operationId: post-onboarding-signup
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SignupInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Initiate self-signup with email verification (requires non-empty domain whitelist)
+      tags:
+        - Onboarding
+  /api/v1/onboarding/verify:
+    post:
+      operationId: post-onboarding-verify
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VerifyInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VerifyOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Verify SMTP email token to complete signup, invite, or email change
+      tags:
+        - Onboarding
+  /api/v1/profiles:
+    get:
+      operationId: get-profiles
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListProfilesOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: List RBAC access profiles (requires perm_settings)
+      tags:
+        - RBAC
+    post:
+      operationId: post-profile
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfilePayload"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Create an RBAC access profile (requires perm_settings)
+      tags:
+        - RBAC
+  /api/v1/profiles/{id}:
+    delete:
+      operationId: delete-profile
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Delete an RBAC access profile (requires perm_settings)
+      tags:
+        - RBAC
+    put:
+      operationId: put-profile
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProfilePayload"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Profile"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Update an RBAC access profile (requires perm_settings)
+      tags:
+        - RBAC
+  /api/v1/sessions/revoke-all:
+    post:
+      operationId: post-sessions-revoke-all
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevokeAllOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Revoke all active Zone 1 account sessions
+      tags:
+        - Settings
+  /api/v1/settings:
+    get:
+      operationId: get-settings
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Settings"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Get global SLA, webhook, onboarding whitelist, and session policy settings
+      tags:
+        - Settings
+    put:
+      operationId: put-settings
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Settings"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Settings"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Update global settings (changing allowed_email_domains or session policy requires superadmin)
+      tags:
+        - Settings
+  /api/v1/settings/smtp-test:
+    post:
+      operationId: post-settings-smtp-test
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SmtpTestInputBody"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Send a diagnostic test email using configured SMTP settings
+      tags:
+        - Settings
+  /api/v1/settings/webhook-test:
+    post:
+      operationId: post-settings-webhook-test
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/WebhookTestInputBody"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Send a test notification to a webhook URL
+      tags:
+        - Settings
+  /api/v1/tunnels:
+    post:
+      operationId: post-tunnel
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TunnelPayload"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateTunnelOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Create a managed VPN tunnel and Podman secrets (superadmin)
+      tags:
+        - Tunnels
+  /api/v1/tunnels/defaults:
+    get:
+      operationId: get-tunnel-defaults
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DefaultsOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Get default VPN image and bind IP (superadmin)
+      tags:
+        - Tunnels
+  /api/v1/tunnels/export:
+    get:
+      operationId: get-tunnels-export
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TunnelBundle"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Export all managed tunnels as a vpnhub-tunnels v1 bundle (superadmin)
+      tags:
+        - Tunnels
+  /api/v1/tunnels/import:
+    post:
+      operationId: post-tunnels-batch-import
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BatchImportInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BatchImportOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Validate and batch-import a vpnhub-tunnels v1 bundle (superadmin)
+      tags:
+        - Tunnels
+  /api/v1/tunnels/{id}:
+    delete:
+      operationId: delete-tunnel
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Delete a managed tunnel container and secrets (superadmin)
+      tags:
+        - Tunnels
+    get:
+      operationId: get-tunnel
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TunnelConfigView"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Read managed tunnel spec and secret presence flags (superadmin)
+      tags:
+        - Tunnels
+    put:
+      operationId: put-tunnel
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TunnelPayload"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Update a managed tunnel spec/secrets and recreate container (superadmin)
+      tags:
+        - Tunnels
+  /api/v1/tunnels/{id}/export:
+    get:
+      operationId: get-tunnel-export
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TunnelBundle"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Export a single managed tunnel (superadmin)
+      tags:
+        - Tunnels
+  /api/v1/tunnels/{id}/import:
+    post:
+      operationId: post-tunnel-import
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TunnelConfigView"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Import an existing container into managed tunnel storage (superadmin)
+      tags:
+        - Tunnels
+  /api/v1/users:
+    get:
+      operationId: get-users
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListUsersOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: List users and their assigned profile IDs (requires perm_settings)
+      tags:
+        - Users
+  /api/v1/users/invitations:
+    get:
+      operationId: get-user-invitations
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListInvitationsOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: List pending user invitations (requires perm_settings)
+      tags:
+        - Users
+  /api/v1/users/invitations/{id}:
+    delete:
+      operationId: delete-user-invitation
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Cancel a pending user invitation (requires perm_settings)
+      tags:
+        - Users
+  /api/v1/users/invite:
+    post:
+      operationId: post-user-invite
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InviteUserInputBody"
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PendingRegistration"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Invite a new user via SMTP email verification (requires perm_settings; is_admin requires superadmin)
+      tags:
+        - Users
+  /api/v1/users/{id}:
+    delete:
+      operationId: delete-user
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Delete a user account (guards last active superadmin)
+      tags:
+        - Users
+    patch:
+      operationId: patch-user
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserInputBody"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Update user status, display name, superadmin flag, or profiles (requires perm_settings)
+      tags:
+        - Users
+  /api/v1/users/{id}/keys/revoke:
+    post:
+      operationId: post-user-revoke-keys
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevokeKeysOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Revoke all active API keys and account sessions for a user (requires perm_settings)
+      tags:
+        - Users
+  /api/v1/vpns:
+    get:
+      operationId: get-vpns
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListVPNsOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: List VPN tunnels visible to the authenticated operator
+      tags:
+        - VPNs
+  /api/v1/vpns/{id}:
+    delete:
+      operationId: delete-vpn
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Remove VPN inventory record (requires perm_settings)
+      tags:
+        - VPNs
+    get:
+      operationId: get-vpn
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VpnView"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Get details of a visible VPN tunnel
+      tags:
+        - VPNs
+    patch:
+      operationId: patch-vpn
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateVPNInputBody"
+        required: true
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Update VPN display name and latency target (requires perm_edit)
+      tags:
+        - VPNs
+  /api/v1/vpns/{id}/logs:
+    get:
+      operationId: get-vpn-logs
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+        - explode: false
+          in: query
+          name: source
+          schema:
+            default: container
+            type: string
+        - explode: false
+          in: query
+          name: tail
+          schema:
+            default: 200
+            format: int64
+            maximum: 2000
+            minimum: 1
+            type: integer
+        - explode: false
+          in: query
+          name: follow
+          schema:
+            default: true
+            type: boolean
+      responses:
+        "200":
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Stream VPN container or daemon logs via Server-Sent Events (SSE)
+      tags:
+        - VPNs
+  /api/v1/vpns/{id}/logs/sources:
+    get:
+      operationId: get-vpn-log-sources
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LogSourcesOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: List available log sources for a VPN container
+      tags:
+        - VPNs
+  /api/v1/vpns/{id}/secrets:
+    get:
+      operationId: get-vpn-secrets
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VpnSecretsOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Reveal permitted tunnel endpoints and public keys (requires perm_reveal)
+      tags:
+        - VPNs
+  /api/v1/vpns/{id}/{action}:
+    post:
+      operationId: post-vpn-action
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+        - in: path
+          name: id
+          required: true
+          schema:
+            format: int64
+            type: integer
+        - in: path
+          name: action
+          required: true
+          schema:
+            enum:
+              - start
+              - stop
+              - restart
+            type: string
+      responses:
+        "204":
+          description: No Content
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Start, stop, or restart a VPN container (requires perm_power)
+      tags:
+        - VPNs
+  /api/v1/whoami:
+    get:
+      operationId: get-whoami
+      parameters:
+        - description: Operational API key ID
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID
+            type: string
+        - description: Operational API secret
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret
+            type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WhoamiOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      security:
+        - ApiKeyAuth: []
+          ApiSecretAuth: []
+      summary: Return the authenticated operator, API key, effective RBAC access, and org info
+      tags:
+        - Operational
+  /healthz:
+    get:
+      operationId: get-healthz
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthOutBody"
+          description: OK
+        default:
+          content:
+            application/problem+json:
+              schema:
+                $ref: "#/components/schemas/ErrorModel"
+          description: Error
+      summary: Check database and Podman socket health
+      tags:
+        - System
