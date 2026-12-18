@@ -136,16 +136,22 @@ export function createAuthRoutes({ config, store, fetchFn = fetch }: AuthRouteDe
       });
     }
 
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      Authorization: `Bearer ${session.z1.token}`,
+    };
+    if (session.z2?.keyId && session.z2?.keySecret) {
+      headers["X-API-Key"] = session.z2.keyId;
+      headers["X-API-Secret"] = session.z2.keySecret;
+    }
+
     const bodyText = await c.req.text();
     let createRes: Response;
     try {
       createRes = await fetchFn(`${config.apiUrl}/api/v1/account/keys`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          Authorization: `Bearer ${session.z1.token}`,
-        },
+        headers,
         body: bodyText,
       });
     } catch {

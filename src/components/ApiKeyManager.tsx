@@ -105,8 +105,12 @@ export function ApiKeyManager({
     void loadKeys();
   }, [loadKeys]);
 
-  const activeKeys = keys.filter((k) => !k.revoked_at);
+  const nowMs = Date.now();
+  const activeKeys = keys.filter(
+    (k) => !k.revoked_at && (!k.expires_at || new Date(k.expires_at).getTime() > nowMs),
+  );
   const atLimit = activeKeys.length >= 3;
+  const needsZone2ForMutations = !session.zone2 && activeKeys.length > 0;
 
   const create = async (e: FormEvent, alsoConnect: boolean) => {
     e.preventDefault();
@@ -177,41 +181,49 @@ export function ApiKeyManager({
 
       {error && <Alert>{error}</Alert>}
 
-      {atLimit && (
+      {needsZone2ForMutations && (
+        <Alert tone="warning">
+          Você já possui chave ativa. Conecte uma chave operacional (Zona 2) antes de gerar novas chaves ou revogar chaves existentes.
+        </Alert>
+      )}
+
+      {!needsZone2ForMutations && atLimit && (
         <Alert tone="warning">
           Limite rígido de 3 chaves ativas atingido. Revogue uma chave existente antes de gerar outra.
         </Alert>
       )}
 
-      <form onSubmit={(e) => create(e, false)} className="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
-        <div className="md:col-span-5">
-          <Field label="Nome da chave">
-            <Input
-              placeholder="ex: painel-prod"
-              maxLength={64}
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              disabled={atLimit || busy}
-              required
-            />
-          </Field>
-        </div>
-        <div className="md:col-span-4">
-          <Field label="Expiração (opcional)">
-            <Input
-              type="datetime-local"
-              value={expiresAt}
-              onChange={(e) => setExpiresAt(e.target.value)}
-              disabled={atLimit || busy}
-            />
-          </Field>
-        </div>
-        <div className="md:col-span-3 flex gap-gutter-xs">
-          <Button type="submit" variant="primary" icon="add" busy={busy} disabled={atLimit || !name.trim()}>
-            Gerar chave
-          </Button>
-        </div>
-      </form>
+      {!needsZone2ForMutations && (
+        <form onSubmit={(e) => create(e, false)} className="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <div className="md:col-span-5">
+            <Field label="Nome da chave">
+              <Input
+                placeholder="ex: painel-prod"
+                maxLength={64}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                disabled={atLimit || busy}
+                required
+              />
+            </Field>
+          </div>
+          <div className="md:col-span-4">
+            <Field label="Expiração (opcional)">
+              <Input
+                type="datetime-local"
+                value={expiresAt}
+                onChange={(e) => setExpiresAt(e.target.value)}
+                disabled={atLimit || busy}
+              />
+            </Field>
+          </div>
+          <div className="md:col-span-3 flex gap-gutter-xs">
+            <Button type="submit" variant="primary" icon="add" busy={busy} disabled={atLimit || !name.trim()}>
+              Gerar chave
+            </Button>
+          </div>
+        </form>
+      )}
 
       {loading ? (
         <p className={cx("font-body text-body-sm", T.muted)}>Carregando chaves...</p>
@@ -236,16 +248,18 @@ export function ApiKeyManager({
                     {k.expires_at && <span>Expira em: {fmtDateTime(k.expires_at)}</span>}
                   </div>
                 </div>
-                <div className="shrink-0">
-                  <Button
-                    variant="danger"
-                    icon="delete"
-                    busy={revokingId === k.id}
-                    onClick={() => revoke(k)}
-                  >
-                    Revogar
-                  </Button>
-                </div>
+                {session.zone2 && (
+                  <div className="shrink-0">
+                    <Button
+                      variant="danger"
+                      icon="delete"
+                      busy={revokingId === k.id}
+                      onClick={() => revoke(k)}
+                    >
+                      Revogar
+                    </Button>
+                  </div>
+                )}
               </div>
             );
           })}

@@ -1610,6 +1610,10 @@ export interface operations {
             header?: {
                 /** @description Bearer <account_session> */
                 Authorization?: string;
+                /** @description Operational API key ID (required to revoke keys or create additional keys once one exists) */
+                "X-API-Key"?: string;
+                /** @description Operational API secret (required to revoke keys or create additional keys once one exists) */
+                "X-API-Secret"?: string;
             };
             path?: never;
             cookie?: never;
@@ -1646,6 +1650,10 @@ export interface operations {
             header?: {
                 /** @description Bearer <account_session> */
                 Authorization?: string;
+                /** @description Operational API key ID (required to revoke keys or create additional keys once one exists) */
+                "X-API-Key"?: string;
+                /** @description Operational API secret (required to revoke keys or create additional keys once one exists) */
+                "X-API-Secret"?: string;
             };
             path: {
                 id: number;

@@ -46,6 +46,10 @@ export function createProxyRoutes({ config, store, fetchFn = fetch }: ProxyRoute
         });
       }
       headers.set("Authorization", `Bearer ${session.z1.token}`);
+      if (session.z2?.keyId && session.z2?.keySecret) {
+        headers.set("X-API-Key", session.z2.keyId);
+        headers.set("X-API-Secret", session.z2.keySecret);
+      }
     } else if (zone === "zone2") {
       if (!session?.z2?.keyId || !session?.z2?.keySecret) {
         return problemJson(401, "Unauthorized", "Zone 2 operational API key required", {

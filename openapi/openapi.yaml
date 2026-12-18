@@ -1880,6 +1880,18 @@ paths:
           schema:
             description: Bearer <account_session>
             type: string
+        - description: Operational API key ID (required to revoke keys or create additional keys once one exists)
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID (required to revoke keys or create additional keys once one exists)
+            type: string
+        - description: Operational API secret (required to revoke keys or create additional keys once one exists)
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret (required to revoke keys or create additional keys once one exists)
+            type: string
       requestBody:
         content:
           application/json:
@@ -1913,6 +1925,18 @@ paths:
           name: Authorization
           schema:
             description: Bearer <account_session>
+            type: string
+        - description: Operational API key ID (required to revoke keys or create additional keys once one exists)
+          in: header
+          name: X-API-Key
+          schema:
+            description: Operational API key ID (required to revoke keys or create additional keys once one exists)
+            type: string
+        - description: Operational API secret (required to revoke keys or create additional keys once one exists)
+          in: header
+          name: X-API-Secret
+          schema:
+            description: Operational API secret (required to revoke keys or create additional keys once one exists)
             type: string
         - in: path
           name: id

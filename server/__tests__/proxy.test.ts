@@ -223,4 +223,32 @@ describe("BFF Auth, Zone Proxy & SPA Fallback", () => {
     expect(apiMissing.status).toBe(404);
     expect(apiMissing.headers.get("content-type")).toContain("application/problem+json");
   });
+
+  it("forwards Zone 2 step-up headers on Zone 1 routes only when Zone 2 is paired", async () => {
+    const seen: { auth: string | null; key: string | null; sec: string | null }[] = [];
+    const { app, store } = makeTestApp(async (_input, init) => {
+      const h = new Headers(init?.headers);
+      seen.push({ auth: h.get("authorization"), key: h.get("x-api-key"), sec: h.get("x-api-secret") });
+      return new Response(JSON.stringify({ ok: true }), { status: 201, headers: { "Content-Type": "application/json" } });
+    });
+
+    const z1Only = store.create({ z1: { token: "tok-1" } });
+    await app.request("/api/v1/account/keys", {
+      method: "POST",
+      headers: { Cookie: `vpnhub_bff_session=${z1Only.id}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "first" }),
+    });
+
+    const z1AndZ2 = store.create({ z1: { token: "tok-2" }, z2: { keyId: "vhk_1", keySecret: "vhs_1" } });
+    await app.request("/api/v1/account/keys", {
+      method: "POST",
+      headers: { Cookie: `vpnhub_bff_session=${z1AndZ2.id}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ name: "second" }),
+    });
+
+    expect(seen).toEqual([
+      { auth: "Bearer tok-1", key: null, sec: null },
+      { auth: "Bearer tok-2", key: "vhk_1", sec: "vhs_1" },
+    ]);
+  });
 });
