@@ -1007,6 +1007,7 @@ export interface components {
             username: string;
         };
         Forward: {
+            alias?: string;
             /** Format: int64 */
             host_port: number;
             no_publish?: boolean;
@@ -1168,6 +1169,7 @@ export interface components {
             settings: boolean;
         };
         PortView: {
+            alias?: string;
             /** Format: int64 */
             container_port: number;
             host_ip?: string;

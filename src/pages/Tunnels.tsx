@@ -407,8 +407,18 @@ function Inspector({ vpn, busy, onRestart, onChanged }: { vpn: VPN; busy: boolea
           </DLRow>
         )}
         {vpn.ports.length > 0 && (
-          <DLRow label="Port-forwards">
-            {vpn.ports.map((p) => `${p.host_ip ? p.host_ip + ":" : ""}${p.host_port}→${p.container_port}/${p.protocol}`).join(", ")}
+          <DLRow label="Port-forwards" mono={false}>
+            <ul className="flex flex-col items-end gap-1">
+              {vpn.ports.map((p, idx) => (
+                <li key={`${p.host_port}-${p.container_port}-${p.protocol}-${idx}`} className="flex items-center justify-end gap-1.5 flex-wrap">
+                  {p.alias && <span className={cx("font-body text-label-sm", T.text)}>{p.alias}</span>}
+                  <span className={cx("font-mono text-mono-sm tabular-nums", p.alias ? T.muted : T.text)}>
+                    {p.host_ip ? `${p.host_ip}:` : ""}
+                    {p.host_port}→{p.container_port}/{p.protocol}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </DLRow>
         )}
         {vpn.probe_error && (

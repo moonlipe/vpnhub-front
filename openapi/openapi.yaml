@@ -585,6 +585,8 @@ components:
     Forward:
       additionalProperties: false
       properties:
+        alias:
+          type: string
         host_port:
           format: int64
           type: integer
@@ -933,6 +935,8 @@ components:
     PortView:
       additionalProperties: false
       properties:
+        alias:
+          type: string
         container_port:
           format: int64
           type: integer

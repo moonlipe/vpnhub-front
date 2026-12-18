@@ -631,7 +631,10 @@ function Forwards({ spec, setSpec, bindIP }: SpecProps & { bindIP: string }) {
         Marque "Só na VPN" para o socat escutar apenas dentro do container (acesso pelo IP da VPN), sem ocupar a porta no host.
       </p>
       {fw.map((f, i) => (
-        <div key={i} className="grid grid-cols-[1fr_auto_2fr_1fr_auto_auto] items-end gap-gutter-sm">
+        <div key={i} className="grid grid-cols-[minmax(0,1.4fr)_minmax(0,0.9fr)_auto_minmax(0,1.5fr)_minmax(0,0.8fr)_auto_auto] items-end gap-gutter-sm">
+          <Field label={i === 0 ? "Apelido" : ""}>
+            <Input value={f.alias ?? ""} maxLength={64} placeholder="ex.: SQL Server" onChange={(e) => setRow(i, { alias: e.target.value })} />
+          </Field>
           <Field label={i === 0 ? "Porta no host" : ""}>
             <Input inputMode="numeric" className="font-mono" value={f.host_port || ""} onChange={(e) => setRow(i, { host_port: Number(e.target.value) || 0 })} />
           </Field>
@@ -650,7 +653,7 @@ function Forwards({ spec, setSpec, bindIP }: SpecProps & { bindIP: string }) {
         </div>
       ))}
       <div>
-        <Button icon="add" onClick={() => setSpec({ ...spec, forwards: [...fw, { host_port: 0, remote_host: "", remote_port: 0 }] })}>
+        <Button icon="add" onClick={() => setSpec({ ...spec, forwards: [...fw, { alias: "", host_port: 0, remote_host: "", remote_port: 0 }] })}>
           Adicionar port-forward
         </Button>
       </div>
