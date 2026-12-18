@@ -808,13 +808,20 @@ export interface components {
              * @example https://example.com/schemas/BatchImportInputBody.json
              */
             readonly $schema?: string;
+            /** Format: date-time */
+            exported_at?: string;
             format: string;
             tunnels: components["schemas"]["BatchImportItem"][] | null;
             /** Format: int64 */
             version: number;
         };
         BatchImportItem: {
+            container_name: string;
+            display_name?: string;
+            latency_target?: string;
+            needs?: components["schemas"]["ExportedNeeds"];
             secrets?: components["schemas"]["SecretsInput"];
+            spec: components["schemas"]["Spec"];
         };
         BatchImportOutBody: {
             /**

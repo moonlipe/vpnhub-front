@@ -185,6 +185,9 @@ components:
           format: uri
           readOnly: true
           type: string
+        exported_at:
+          format: date-time
+          type: string
         format:
           type: string
         tunnels:
@@ -205,8 +208,21 @@ components:
     BatchImportItem:
       additionalProperties: false
       properties:
+        container_name:
+          type: string
+        display_name:
+          type: string
+        latency_target:
+          type: string
+        needs:
+          $ref: "#/components/schemas/ExportedNeeds"
         secrets:
           $ref: "#/components/schemas/SecretsInput"
+        spec:
+          $ref: "#/components/schemas/Spec"
+      required:
+        - container_name
+        - spec
       type: object
     BatchImportOutBody:
       additionalProperties: false
